@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <style>
+        .form {
+            position: relative;
+            width: 640px;
+            height: 100%;
+            padding: 50px 30px 0;
+        }
+        input {
+            display: block;
+            width: 50%;
+            margin-top: 5px;
+            padding-bottom: 5px;
+            font-size: 16px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+            text-align: center;
+            align-items: center;
+        }
+        .cont {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            width: 65vh;
+            height: 70vh;
+            margin: 30px auto 100px;
+            background: #fff;
+            box-shadow: -10px -10px 15px rgba(255, 255, 255, 0.3), 10px 10px 15px rgba(70, 70, 70, 0.15), inset -10px -10px 15px rgba(255, 255, 255, 0.3), inset 10px 10px 15px rgba(70, 70, 70, 0.15);
+        }
+        label {
+            display: block;
+            width: 50%;
+            margin-top: 5px;
+            padding-bottom: 5px;
+            font-size: 16px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+        }
+        button {
+            text-align: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+<div class="cont">
+    <div class="form sign-up">
+        <h2>Register</h2>
+        <form method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
+            <label>Username</label>
+            <input type="text" name="username" required>
+            <label>Email</label>
+            <input type="email" name="email" required>
+            <label>Password</label>
+            <input type="password" name="password" required>
+            <br>
+            <button type="submit">Register</button>
+            <p>Already registered? <a style="text-decoration: none;" href="{% url 'login' %}">Login</a></p>
+        </form>
+    </div>
+</div>
+</body>
+</html>
