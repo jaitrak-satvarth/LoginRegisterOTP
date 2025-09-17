@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <style>
+        .form {
+            position: relative;
+            width: 640px;
+            height: 100%;
+            padding: 50px 30px 0;
+        }
+        input {
+            display: block;
+            width: 50%;
+            margin-top: 5px;
+            padding-bottom: 5px;
+            font-size: 16px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+            text-align: center;
+            align-items: center;
+        }
+        .cont {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            width: 65vh;
+            height: 70vh;
+            margin: 30px auto 100px;
+            background: #fff;
+            box-shadow: -10px -10px 15px rgba(255, 255, 255, 0.3), 10px 10px 15px rgba(70, 70, 70, 0.15), inset -10px -10px 15px rgba(255, 255, 255, 0.3), inset 10px 10px 15px rgba(70, 70, 70, 0.15);
+        }
+        label {
+            display: block;
+            width: 50%;
+            margin-top: 5px;
+            padding-bottom: 5px;
+            font-size: 16px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+        }
+        button {
+            text-align: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+<h2>Login</h2>
+<form class="form" action="{% url 'userdetail' %}" method="post">
+    {% csrf_token %}
+        <label>Email</label>
+        <input type="email" name="email" required>
+        <label>Password</label>
+        <input type="password" name="password" required>
+        <label>OTP</label>
+        <input type="txt" name="otp" required>
+        <br>
+    <button type="submit">Login</button>
+    <p>Not registered? <a style="text-decoration: none;" href="{% url 'home' %}">Register</a></p>
+</form>
+</body>
+</html>
