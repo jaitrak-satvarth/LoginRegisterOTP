@@ -11,6 +11,7 @@ from .models import User
 import random
 from django.shortcuts import render
 from rest_framework.views import APIView
+from loginRegister.settings import EMAIL_HOST_USER
 
 class HomePageView(TemplateView):
     template_name = 'home.html'
@@ -30,7 +31,7 @@ class HomePageView(TemplateView):
         send_mail(
             subject='Your OTP Code',
             message=f'Your OTP is: {otp}',
-            from_email=settings.EMAIL_HOST_USER,
+            from_email=EMAIL_HOST_USER,
             recipient_list=[email],
         )
         return render(request, 'home.html',{'message': 'OTP sent to email'})

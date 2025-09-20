@@ -48,11 +48,11 @@
 <form class="form" action="{% url 'userdetail' %}" method="post">
     {% csrf_token %}
         <label>Email</label>
-        <input type="email" name="email" required>
+        <input type="email" name="email" required />
         <label>Password</label>
-        <input type="password" name="password" required>
+        <input type="password" name="password" required />
         <label>OTP</label>
-        <input type="txt" name="otp" required>
+        <input type="txt" name="otp" required />
         <br>
     <button type="submit">Login</button>
     <p>Not registered? <a style="text-decoration: none;" href="{% url 'home' %}">Register</a></p>
